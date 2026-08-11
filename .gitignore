@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# Personal data. NEVER commit any of this.
+# Everything the collector produces describes real phone usage.
+#
+# NOTE: git does not support trailing comments on a pattern line -- the whole
+# line is the pattern. Keep every comment on its own line.
+# ---------------------------------------------------------------------------
+
+# events.sqlite, watermarks, logs, cached app icons
+data/
+
+# rendered reports containing real usage
+out/
+
+# real bundle ids, timings and device identifiers
+FINDINGS.md
+
+# ---------------------------------------------------------------------------
+# Environment / build
+# ---------------------------------------------------------------------------
+.venv/
+
+# upstream SEGB decoder, cloned at install time
+vendor/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# ---------------------------------------------------------------------------
+# Anything the demo generator writes
+# ---------------------------------------------------------------------------
+demo-out/
+.coverage

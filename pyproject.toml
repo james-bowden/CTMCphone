@@ -1,0 +1,31 @@
+[project]
+name = "phone-ctmc"
+version = "0.1.0"
+description = "Continuous-time Markov chain model of iPhone app usage from Apple Screen Time"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "aw-import-screentime",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "networkx>=3.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "phone_ctmc"
+module-root = "src"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov"]
+
+[tool.uv.sources]
+aw-import-screentime = { path = "vendor/aw-import-screentime", editable = false }
+ccl-segb = { git = "https://github.com/cclgroupltd/ccl-segb.git", rev = "23c3f7d3d969a79627b738ba0a2486c31d675753" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
